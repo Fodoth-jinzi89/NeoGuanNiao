@@ -92,6 +92,9 @@ public final class BirdBathAttraction {
 
 
     static void registerBath(BirdBathBlockEntity birdBath) {
+        if (birdBath.isRemoved()) {
+            return;
+        }
         Level level = birdBath.getLevel();
         if (level == null || level.isClientSide()) {
             return;
@@ -138,7 +141,7 @@ public final class BirdBathAttraction {
 
 
     public static void clearLevel(Level level) {
-        if (level.isClientSide()) {
+        if (level == null || level.isClientSide()) {
             return;
         }
         LOADED_BATHS.remove(level);

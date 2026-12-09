@@ -52,6 +52,22 @@ public class BirdBathBlockEntity extends BlockEntity implements GeoBlockEntity {
     public BirdBathBlockEntity(BlockPos pos, BlockState state) {
         super(NeoGuanNiaoBlockEntityTypes.BIRD_BATH.get(), pos, state);
         this.environmentalTickOffset = Math.floorMod(Long.hashCode(pos.asLong()), 20000);
+    }
+
+    @Override
+    public void setLevel(Level level) {
+        if (this.level != null && this.level != level) {
+            BirdBathAttraction.unregisterBath(this);
+        }
+        super.setLevel(level);
+        if (!this.isRemoved()) {
+            BirdBathAttraction.registerBath(this);
+        }
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
         BirdBathAttraction.registerBath(this);
     }
 
